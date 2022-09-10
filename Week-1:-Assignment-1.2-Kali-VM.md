@@ -1,4 +1,3 @@
-# Week 1: Assignment 1.2 Kali VM
 ## Setting up Chrome Remote Desktop
 In this lab, we configure the Kali VM so that it can be accessed via Chrome Remote Desktop.
 
