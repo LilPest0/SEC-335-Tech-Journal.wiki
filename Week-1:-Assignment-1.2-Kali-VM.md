@@ -1,4 +1,4 @@
-### Week 1: Assignment 1.2 Kali VM
+# Week 1: Assignment 1.2 Kali VM
 ## Setting up Chrome Remote Desktop
 In this lab, we configure the Kali VM so that it can be accessed via Chrome Remote Desktop.
 
@@ -15,17 +15,17 @@ In this lab, we configure the Kali VM so that it can be accessed via Chrome Remo
 The second part of the lab is using Wireguard to access the target network provided by the professor.
 
 1. In Kali, open a terminal and install Wireguard as follows:
-    `sudo apt install wireguard`
-    `sudo -i`
-    `cp /home/champuser/Desktop/wg0.conf /etc/wireguard`
-    `exit`
+```
+sudo apt install wireguard
+sudo -i
+cp /home/champuser/Desktop/wg0.conf /etc/wireguard
+exit
+```
 2. Access the target network
-    `sudo wg-quick up wg0
-    ip a
-    ping 10.0.5.22
-    nslookup 10.0.5.22`
-
+```
+sudo wg-quick up wg0
+ip a
+ping 10.0.5.22
+nslookup 10.0.5.22
+```
 Deliverable: Provide a screenshot of Kali running in Chrome Remote Desktop, your Wireguard IP address and a Kali web session browsing to http://10.0.5.21
-
-***
-### Week 1: Passive Recon and Tool Usage
