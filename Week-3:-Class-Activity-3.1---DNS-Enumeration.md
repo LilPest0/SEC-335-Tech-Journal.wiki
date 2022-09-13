@@ -16,5 +16,27 @@ In addition to writing a lot of wiki content, we will be generating code.  Organ
 * See your latest git submission on github (6)
 ### Deliverable 2: I used a one-liner to complete this task
 `sudo nmap 10.0.5/24 -p 53`
+https://github.com/LilPest0/SYS-335-Tech-Journal/blob/main/Week%203/portscanner2.txt
 ***
+## DNS Reverse Lookup
+Go ahead and ignore 10.0.5.2 (the firewall if it shows up in your scan) and settle in on the one other DNS server (10.0.5.22) that you've found.  We are going to attempt a zone transfer. This won't work because it is a secured DNS server.
+
+### Deliverable 3.  Write a script that takes a network prefix and a specific dns server in which to perform a lookup.  Assume a /24 network. 
+![image](https://user-images.githubusercontent.com/90120192/189945905-5aeef27c-c1cf-4ab1-9002-d38e81ea6198.png)
+
+### Deliverable 4 Provide a screenshot similar to the one below that shows your directory structure and the source code of your dns resolver.
+![image](https://user-images.githubusercontent.com/90120192/189946337-e9b7081d-7125-4399-b5b4-b27763fbda98.png)
+https://github.com/LilPest0/SYS-335-Tech-Journal/blob/main/Week%203/dnsresolver.sh 
+***
+## Using Nmap
+Find DNS servers with nmap
+* skip host discovery
+* use a grepable output to send results to dns-servers2.txt
+* only scan for a single tcp port across 10.0.5.0/24
+* only report "open" ports
+* see if you can use a bash 1 or 2 liner to list the unique IP addresses that respond to DNS lookups.
+### Deliverable 5.  Use nmap to find your DNS servers
+![image](https://user-images.githubusercontent.com/90120192/189959451-db060dd7-56e0-4d9b-b7b2-565cb2a54da3.png)
+***
+
 
