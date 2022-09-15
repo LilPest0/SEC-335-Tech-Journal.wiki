@@ -43,8 +43,9 @@ Find DNS servers with nmap
 ## Reverse lookup with Nmap
 The following nmap command will use -sL (list targets) while specifying a dns server.  See if you can do some magic with grep and cut or awk to produce output similar to the one below.  Provide a screenshot showing your modified nmap run.  
 * Note, you may have different hosts listed as our target environment changes and grows over time.
-* Run the command ``
+* Run the command `sudo nmap -sL 10.0.5.0/24 --dns-servers 10.0.5.22 | grep ".org" | cut -d " " -f 5,6`
 ### Deliverable 6: Successful command execution
+![image](https://user-images.githubusercontent.com/90120192/190455637-17dcebf1-1352-43b9-b2ba-8976e269c779.png)
 
 ***
 ## Zone Transfer
@@ -60,10 +61,10 @@ dig axfr @nsztm1.digi.ninji zonetransfer.me >> zt.txt
 * `cat zt.txt | awk {'print $1"\t\t\t"5'} | grep -v ";"`
 zt.txt should have some useful information, see what you can do to parse it in a manner that we have a hostname and associated ip address. 
 ### Deliverable 7: Screenshot
-
+![image](https://user-images.githubusercontent.com/90120192/190456729-e9207727-58de-4276-a4b2-f37b9bb85c8e.png)
 ***
 ### Deliverable 8: link to shell scripts
-
+https://github.com/LilPest0/SYS-335-Tech-Journal/tree/main/Week%203 
 
 
 
