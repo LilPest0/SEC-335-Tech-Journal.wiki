@@ -35,8 +35,36 @@ Find DNS servers with nmap
 * only scan for a single tcp port across 10.0.5.0/24
 * only report "open" ports
 * see if you can use a bash 1 or 2 liner to list the unique IP addresses that respond to DNS lookups.
+* These can be done by executing nmap with the right parameters & flags:
+`sudo nmap 10.0.5.0/24 -Pn -p 53 --open -oG dns-servers2.txt`
 ### Deliverable 5.  Use nmap to find your DNS servers
 ![image](https://user-images.githubusercontent.com/90120192/189959451-db060dd7-56e0-4d9b-b7b2-565cb2a54da3.png)
 ***
+## Reverse lookup with Nmap
+The following nmap command will use -sL (list targets) while specifying a dns server.  See if you can do some magic with grep and cut or awk to produce output similar to the one below.  Provide a screenshot showing your modified nmap run.  
+* Note, you may have different hosts listed as our target environment changes and grows over time.
+* Run the command ``
+### Deliverable 6: Successful command execution
+
+***
+## Zone Transfer
+Refer to the following site:  https://digi.ninja/projects/zonetransferme.php.  The documentation is simply outstanding.
+
+This security researcher has kindly set up a weak dns server that allows zone transfer.  We will use the following commands to see what a successful zone transfer looks like.
+* In Kali terminal, run `dig @8.8.8.8 +short NS zonetransfer.me` to find the name servers
+* Attempt the zone transfer with 
+```
+dig axfr @nsztm1.digi.ninji zonetransfer.me > zt.txt 
+dig axfr @nsztm1.digi.ninji zonetransfer.me >> zt.txt
+```
+* `cat zt.txt | awk {'print $1"\t\t\t"5'} | grep -v ";"`
+zt.txt should have some useful information, see what you can do to parse it in a manner that we have a hostname and associated ip address. 
+### Deliverable 7: Screenshot
+
+***
+### Deliverable 8: link to shell scripts
+
+
+
 
 
