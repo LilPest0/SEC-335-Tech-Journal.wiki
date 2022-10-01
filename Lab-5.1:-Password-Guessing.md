@@ -40,7 +40,7 @@ Deliverable 3.  Let's see if we can get a little more information on your websit
 dirb http://10.0.5.23 -r
 ```
 * Navigate to output in Chrome
-Deliverable 4.  Provide a screenshot that displays a prompt when attempting to access a protected directory.
+### Deliverable 4.  Provide a screenshot that displays a prompt when attempting to access a protected directory.
 
 ![image](https://user-images.githubusercontent.com/90120192/192577005-fd60cb36-fac8-4ee0-97b3-7edcd8a3317a.png)
 ***
@@ -65,8 +65,36 @@ etc w/ other users
 ```
 * (mangle these new txt files, then run hydra with them instead)
 * Make sure to make new mangled files, dont reuse old ones
-Navigate to 10.0.5.23/admin in Chrome and login as each staff account
+* Navigate to 10.0.5.23/admin in Chrome and login as each staff account
+```
+hydra -l bilbo.baggins -P bilbo.mangled.txt 10.0.5.21 -t 4 ssh
+hydra -l frodo.baggins -P frodo.mangled.txt 10.0.5.21 -t 4 ssh
+hydra -l samwise.gamgee -P samwise.mangled.txt 10.0.5.21 -t 4 ssh
+
+ssh bilbo@10.0.5.21
+ssh frodo@10.0.5.21
+ssh samwise@10.0.5.21
+```
 ### Deliverable 5.  For at least 3 shire staff, bypass authentication on the protected directory using the tool of your choice.  Provide screenshot(s) showing the tool execution and the guessed password. (Make sure you validate all of these work)
+
+
+### Deliverable 6.  Submit screenshots of your tool of choice reporting successful ssh password guesses of at least 3 member's linux accounts.
+***
+### Deliverable 7 - Journal.  Create a content page on password guessing and cracking.  Provide a link to the page.  Make sure to include
+* You're looking at it
+
+### Deliverable 8
+* Are your own passwords guessable?
+  - No, I dont even know my own passwords
+* Are they repeated over multiple systems and services?
+  - No
+* Are they included in lists such as rockyou?  
+  - Last time I checked, no
+* How can you improve your password tradecraft?
+  - Keep using my password manager
+* What are you doing right?
+  - I use a PM
+
 
 
 
