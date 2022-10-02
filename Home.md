@@ -1,1 +1,1 @@
-### Welcome to the SYS-335-Tech-Journal wiki
+### Welcome to the SEC-335-Tech-Journal wiki
