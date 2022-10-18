@@ -1,1 +1,61 @@
-this is just a placeholder, i will fill this in soon
+# Lab 6.1 Password Cracking - Linux
+* Figure out how to download the seclists package to kali, this may take some time. sudo apt-get install seclists
+* Investigate /usr/share/seclists and spend some time exploring the Passwords/Common-Credentials sub-directory. Trying some shorter wordlists is probably a good idea before passing in the entire rockyou.txt file to a tool.
+```
+sudo apt-get install seclists
+cd /usr/share/seclists
+ls
+cd Passwords
+cd Common-Credentials
+ls
+cd
+```
+Now, one of the password guessing victims from last week has a bit more privilege on bios.shire.local than the other users. If you've not cracked that user, do so (you may ask a neighbor what wordlist they used). Leverage that account to become root on 10.0.5.21. When you login as a user, it is a good idea to see what groups they are in. Please don't perform any destructive actions on bios or change any passwords.
+```
+ssh peregrin.took@10.0.5.21
+id
+sudo su root
+```
+## Password hashes:
+```
+tail -n 3 /etc/passwd
+tail -n 3 /etc/shadow
+```
+![image](https://user-images.githubusercontent.com/90120192/196329006-8c91aa01-7e48-41d6-8400-6a3c4d6e9aa7.png)
+![image](https://user-images.githubusercontent.com/90120192/196329045-b675ab85-b686-4b4c-adf8-147d0c6e5b42.png)
+
+### Deliverable 1. Provide screenshots similar to the ones above showing the last 3 entries in /etc/passwd and /etc/shadow.
+
+### Deliverable 2. Research what hashing algorithm is being used on this server, one of the fields in /etc/shadow points to the format. Explain this.
+* The $6$ field indicates that SHA-512 is being used for hashing.
+
+### Deliverable 3.  Examine user Galadriel's shadow entry.
+  - What is the salt? 
+$poPWvLT/CfA/sxS/$
+* What is the hashed salt+password? 
+  - $poPWvLT/CfA/sxS/$lHbu1oMqRV2aM18fkFPbJw25U2.POqhonSmaUpbzPIPVKl2IxS86Qq8q9v3fYu5Y6qlWwbmqekbL3g1vtPmlQ
+***
+## Unshadow
+Open a new terminal window
+```
+cd sec335/week6
+unshadow etcpasswd.txt etcshadow.txt > unshadowed.txt
+```
+Deliverable 4.  Figure out how to use the unshadow utility to create a file usable by John the Ripper(JtR) and then crack the unshadowed files hashes using JtR.  
+![image](https://user-images.githubusercontent.com/90120192/196329332-8ba3a95a-66dd-4775-9e5c-a43bf23dd700.png)
+***
+## John
+```
+cd /usr/share/wordlists
+ls
+gzip rockyou.txt
+cd sec335/week6
+john unshadowed.txt -wordlist:/usr/share/wordlists/rockyou.txt.gz
+```
+![image](https://user-images.githubusercontent.com/90120192/196329788-5c196677-9ba6-4f95-91d1-7f5da79de460.png)
+***
+## Cracking
+
+
+
+
