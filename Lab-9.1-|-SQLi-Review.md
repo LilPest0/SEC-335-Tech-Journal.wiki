@@ -1,5 +1,7 @@
 ## Preparation
-Mysqld configuration on Kali:
+**I DONT KNOW HOW I DID IT BUT I MADE IT HAPPEN**
+
+* Mysqld configuration on Kali:
 ```
 sudo systemctl enable mysqld 
 sudo systemctl start mysqld
