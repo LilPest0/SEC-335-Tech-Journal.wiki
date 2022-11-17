@@ -35,7 +35,6 @@ int main(int argc, char *argv[])
      exit (EXIT_FAILURE);
   }
 }
-^x,y
 ```
 
 ### Deliverable 1. Using the code above, create a file called effective_user.c and compile and execute the file as a normal user and using sudo. Provide a screenshot similar to the one below.
