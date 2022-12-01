@@ -27,6 +27,7 @@ shell
 id
 pwd
 ```
+![image](https://user-images.githubusercontent.com/90120192/205133949-9b5eb882-4829-4d14-8f07-95d71618cb32.png)
 
 ### Deliverable 1.  A screenshot showing your session information from your foothold session and optionally, a screenshot showing your root shell.
 
