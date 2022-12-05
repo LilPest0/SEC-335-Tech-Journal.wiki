@@ -1,5 +1,4 @@
 ## Revisiting Cupcake
-* Open 2 terminals
 ```
 ping 10.0.5.23
 sudo nmap -sS -vvv 10.0.5.23
@@ -69,6 +68,8 @@ ls /home
 
 ### Deliverable 1.  A screenshot showing your session information from your foothold session and optionally, a screenshot showing your root shell.
 
+![image](https://user-images.githubusercontent.com/90120192/205537091-c9db1125-a342-4c32-861f-b1f0f5a85c5c.png)
+
 ***
 ## Another Target
 ```
@@ -107,6 +108,7 @@ cat /etc/os-release
 ### Deliverable 2.  Gain a foothold on Nancurinir using Metasploit.  Provide a short video or series of screenshots that document your interactions with the target via your Metasploit session(s).  
 
 ![image](https://user-images.githubusercontent.com/90120192/205465517-23d843d1-7e6b-4832-8ed3-d62e5fa18685.png)
+![image](https://user-images.githubusercontent.com/90120192/205542164-1aed2c1e-4144-4182-b649-107891d42666.png)
 
 ```
 python3 -c 'import pty; pty.spawn("/bin/bash")'
@@ -114,7 +116,8 @@ su gandalf
 id
 uid
 ```
-
+![image](https://user-images.githubusercontent.com/90120192/205542970-829f6851-ed08-4c08-bd68-3056a7fe4211.png)
+![image](https://user-images.githubusercontent.com/90120192/205543206-796fc421-6c89-4f4f-b279-dfddeae0cc35.png)
 
 ```
 sudo -i 
@@ -124,8 +127,10 @@ pwd
 ls
 cat root-flag.txt
 ```
+![image](https://user-images.githubusercontent.com/90120192/205543336-4f265ced-e15e-4d84-a13f-02cef8068d45.png)
 
 *** 
 ### Deliverable 3.  Document Metasploit usage to include Exploit selection, Payload selection and the other SET instructions required to get your exploits and metasploit sessions to work.  Reflect on this activity and compare the relative merits of exploiting with the frameworks as compared to your hand crafted exploits.
 
 * This was easily one of the hardest labs in this course. It was simple in nature, but I ran into so many roadblocks along the way that it just became exhausting and lethargic.
+* It was easier when I scrapped the entire thing and started over, however I still had trouble on the second target
